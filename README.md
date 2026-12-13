@@ -1,60 +1,61 @@
 # obscura-skill
 
-A Claude Code skill that teaches Claude how to use [**Obscura**](https://github.com/h4ckf0r0day/obscura) — the open-source, Rust-based, drop-in headless Chrome replacement for AI agents and web scraping.
+一个 Claude Code 技能，教 Claude 如何使用 [**Obscura**](https://github.com/h4ckf0r0day/obscura) —— 面向 AI Agent 和网页抓取的开源、基于 Rust 的 headless Chrome 直接替代品。
 
-> Lightweight (~30 MB), stealthy, and Puppeteer/Playwright compatible via the Chrome DevTools Protocol.
+> 轻量（约 30 MB）、隐蔽，并通过 Chrome DevTools Protocol 兼容 Puppeteer/Playwright。
 
-## What this skill does
+## 这个技能做什么
 
-When loaded into Claude Code, this skill triggers automatically whenever the user mentions:
+加载到 Claude Code 后，只要用户提到以下内容，本技能就会自动触发：
 
-- Web scraping, headless browser, JS rendering
+- 网页抓取（web scraping）、无头浏览器、JS 渲染
 - Puppeteer / Playwright / CDP
-- Anti-bot, anti-detection, fingerprinting
-- Parallel page fetching
-- The `obscura` CLI itself
+- 反爬虫、反检测、指纹识别
+- 并行页面抓取
+- 针对 React / Vue / Next / SPA 前端的 E2E 测试
+- `obscura` CLI 本身
 
-It then guides Claude on how to install Obscura, pick the right command (`fetch` / `scrape` / `serve`), enable stealth mode, connect Puppeteer or Playwright over CDP, and avoid common anti-patterns.
+随后它会指导 Claude 如何安装 Obscura、选择合适的命令（`fetch` / `scrape` / `serve`）、启用隐身模式、通过 CDP 连接 Puppeteer 或 Playwright，并规避常见的反模式。其中还包含一套完整的 **Playwright + Obscura 前端 E2E 测试工作流**（配置接入、辅助脚本、选择器策略、CI 集成与常见陷阱）。
 
-## Install
+## 安装
 
-### Option 1 — `npx skills`
-
-```bash
-npx skills add git@github.com:FelipeOFF/obscura-skill.git
-```
-
-### Option 2 — Manual
+### 方式一 —— `npx skills`
 
 ```bash
-git clone https://github.com/FelipeOFF/obscura-skill.git ~/.claude/skills/obscura
+npx skills add git@github.com:tea4go/obscura-skill.git
 ```
 
-Then restart Claude Code (or reload skills) and the `obscura` skill becomes available.
+### 方式二 —— 手动
 
-## Verify
+```bash
+git clone https://github.com/tea4go/obscura-skill.git ~/.claude/skills/obscura
+```
 
-Inside Claude Code, ask:
+然后重启 Claude Code（或重新加载 skills），`obscura` 技能即可使用。
 
-> "Como faço scraping de uma SPA pesada de JavaScript?"
+## 验证
 
-Claude should invoke the `obscura` skill and recommend `obscura fetch ... --wait-until networkidle0` (or `obscura serve` + Puppeteer for multi-step flows).
+在 Claude Code 中提问：
 
-## What's inside
+> “如何对 JS 很重的 SPA 做网页抓取？”
 
-| File | Purpose |
+Claude 应当调用 `obscura` 技能，并推荐 `obscura fetch ... --wait-until networkidle0`（或对多步骤流程使用 `obscura serve` + Puppeteer）。
+
+## 目录内容
+
+| 文件 | 用途 |
 |---|---|
-| `SKILL.md` | The skill itself — frontmatter + installation + usage + CLI reference |
-| `README.md` | This file — how to install and verify the skill |
+| `SKILL.md` | 技能本体 —— frontmatter + 安装 + 用法 + CLI 参考 + Playwright E2E 测试工作流 |
+| `README.md` | 本文件 —— 如何安装并验证技能 |
 | `LICENSE` | MIT |
 
-## About Obscura
+## 关于 Obscura
 
-Obscura is **not** built or maintained by me. It's an Apache 2.0 project by [h4ckf0r0day](https://github.com/h4ckf0r0day). This repo only packages a Claude Code skill that knows how to use it.
+Obscura **并非**由本技能仓库构建或维护。它是 [h4ckf0r0day](https://github.com/h4ckf0r0day) 的 Apache 2.0 项目。本仓库只是打包了一个知道如何使用它的 Claude Code 技能。
 
-- Upstream repo: https://github.com/h4ckf0r0day/obscura
-- Releases (prebuilt binaries): https://github.com/h4ckf0r0day/obscura/releases
+- 上游仓库：https://github.com/h4ckf0r0day/obscura
+- 发行版（预编译二进制）：https://github.com/h4ckf0r0day/obscura/releases
 
-## License
+## 许可证
 
-MIT — for the skill files in this repo. Obscura itself is Apache 2.0.
+MIT —— 适用于本仓库中的技能文件。Obscura 本身为 Apache 2.0。
