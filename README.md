@@ -31,6 +31,15 @@ npx skills add git@github.com:tea4go/obscura-skill.git
 git clone https://github.com/tea4go/obscura-skill.git ~/.claude/skills/obscura
 ```
 
+### 方式三 —— 手动安装（无 git）
+
+若本地没有 git，可直接在 GitHub 页面点击 **Code → Download ZIP** 下载本仓库，解压后把文件放入 Claude Code 技能目录：
+
+- macOS / Linux：`~/.claude/skills/obscura/`
+- Windows：`%USERPROFILE%\.claude\skills\obscura\`
+
+确保该目录下包含 `SKILL.md`、`README.md`。
+
 然后重启 Claude Code（或重新加载 skills），`obscura` 技能即可使用。
 
 ## 验证
